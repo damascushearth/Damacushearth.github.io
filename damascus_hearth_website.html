@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Damascus Hearth | Handcrafted Knives & Blades</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel for Serif Headings & Inter for Clean Body Text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: {
+                            950: '#0b0b0b',
+                            900: '#121212',
+                            800: '#1E1E1E',
+                            700: '#2A2A2A',
+                        },
+                        brass: {
+                            300: '#DFC487',
+                            400: '#C5A059',
+                            500: '#A68341',
+                            600: '#84652E',
+                        },
+                        ivory: '#F4F1EA',
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2A2A2A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C5A059;
+        }
+        /* Subtle Damascus wave background pattern overlay */
+        .damascus-bg {
+            background-image: radial-gradient(circle at 20% 50%, rgba(197, 160, 89, 0.06) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.05) 0%, transparent 40%);
+        }
+    </style>
+</head>
+<body class="bg-charcoal-900 text-ivory font-sans antialiased selection:bg-brass-400 selection:text-charcoal-950 overflow-x-hidden">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-charcoal-900/95 backdrop-blur-md border-b border-brass-400/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Circular Crest Emblem SVG Logo -->
+                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                    <svg class="w-12 h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Damascus Hearth Logo">
+                        <!-- Outer Ring -->
+                        <circle cx="60" cy="60" r="56" stroke="#C5A059" stroke-width="2.5" fill="#181818"/>
+                        <circle cx="60" cy="60" r="49" stroke="#C5A059" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"/>
+                        <!-- Damascus Wave Lines inside background -->
+                        <path d="M22 68C32 62 42 74 54 68C66 62 76 74 88 68C93 65 96 66 98 67" stroke="#C5A059" stroke-width="1.2" opacity="0.35" stroke-linecap="round"/>
+                        <path d="M25 76C35 70 46 82 58 76C70 70 80 82 95 75" stroke="#C5A059" stroke-width="1.2" opacity="0.35" stroke-linecap="round"/>
+                        <path d="M30 84C42 78 52 88 64 83C74 79 82 86 90 83" stroke="#C5A059" stroke-width="1" opacity="0.25" stroke-linecap="round"/>
+                        <!-- Anvil Silhouette -->
+                        <path d="M40 50H78C80 50 82 48 83 45H90C88 52 82 55 74 56V63C74 66 77 68 80 69V72H42V69C45 68 48 66 48 63V56C43 56 38 54 34 50H40Z" fill="#C5A059"/>
+                        <!-- Small Flame above Anvil -->
+                        <path d="M60 27C62 32 67 35 66 41C65 44 63 46 60 46C57 46 55 44 54 41C53 36 58 32 60 27Z" fill="#DFC487" opacity="0.9"/>
+                        <path d="M60 33C61.5 36 63.5 38 63 41C62.5 43 61.5 44 60 44C58.5 44 57.5 43 57 41C56.5 38 58.5 36 60 33Z" fill="#181818"/>
+                        <!-- Subtle Text Arc Representation -->
+                        <text x="60" y="102" text-anchor="middle" fill="#F4F1EA" font-family="Cinzel, serif" font-size="8.5" font-weight="600" letter-spacing="1.5">DAMASCUS</text>
+                        <text x="60" y="21" text-anchor="middle" fill="#C5A059" font-family="Cinzel, serif" font-size="7.5" font-weight="600" letter-spacing="2">HEARTH</text>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-widest text-ivory leading-none">DAMASCUS</span>
+                        <span class="font-serif text-xs sm:text-sm font-semibold tracking-[0.28em] text-brass-400 mt-1">HEARTH</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide">
+                    <a href="#home" class="text-ivory/80 hover:text-brass-400 transition-colors">Home</a>
+                    <a href="#knives" class="text-ivory/80 hover:text-brass-400 transition-colors">Knives</a>
+                    <a href="#engraving" class="text-ivory/80 hover:text-brass-400 transition-colors">Custom Engraving</a>
+                    <a href="#about" class="text-ivory/80 hover:text-brass-400 transition-colors">About</a>
+                    <a href="#order" class="px-5 py-2.5 rounded-lg bg-brass-400 text-charcoal-950 font-semibold hover:bg-brass-300 transition-all shadow-lg shadow-brass-400/10">Order Now</a>
+                </nav>
+
+                <!-- Mobile Menu Toggle Button -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg text-ivory hover:text-brass-400 hover:bg-charcoal-800 transition-colors" aria-label="Toggle Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-charcoal-800 border-b border-brass-400/20 px-4 pt-2 pb-5 space-y-2">
+            <a href="#home" class="block px-3 py-2.5 rounded-lg text-ivory/90 hover:text-brass-400 hover:bg-charcoal-700 font-medium">Home</a>
+            <a href="#knives" class="block px-3 py-2.5 rounded-lg text-ivory/90 hover:text-brass-400 hover:bg-charcoal-700 font-medium">Knives</a>
+            <a href="#engraving" class="block px-3 py-2.5 rounded-lg text-ivory/90 hover:text-brass-400 hover:bg-charcoal-700 font-medium">Custom Engraving</a>
+            <a href="#about" class="block px-3 py-2.5 rounded-lg text-ivory/90 hover:text-brass-400 hover:bg-charcoal-700 font-medium">About</a>
+            <a href="#order" class="block text-center mt-2 px-4 py-3 rounded-lg bg-brass-400 text-charcoal-950 font-semibold hover:bg-brass-300">Order Now</a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section id="home" class="relative overflow-hidden damascus-bg border-b border-charcoal-700">
+        <!-- Ambient Background Image Overlay -->
+        <div class="absolute inset-0 z-0 opacity-20">
+            <img src="https://placehold.co/1600x900/181818/C5A059?text=Damascus+Forge" alt="Forged Steel Background" class="w-full h-full object-cover" onerror="this.style.display='none'">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900 via-charcoal-900/80 to-charcoal-900/60 z-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-charcoal-800 border border-brass-400/30 text-brass-400 text-xs sm:text-sm font-medium tracking-wider uppercase mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-400"></span>
+                Handcrafted Artisan Blades
+            </span>
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory tracking-tight leading-tight max-w-4xl mx-auto">
+                Forged by Hand. <br class="hidden sm:inline"><span class="text-brass-400">Built to Last.</span>
+            </h1>
+            <p class="mt-6 text-base sm:text-lg lg:text-xl text-ivory/75 max-w-2xl mx-auto leading-relaxed font-light">
+                Discover hand-forged Damascus steel knives, bold curved fantasy &amp; tactical blades, and custom-engraved heirloom gifts crafted for men, dads, and groomsmen.
+            </p>
+            <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#order" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brass-400 text-charcoal-950 font-semibold text-base tracking-wide hover:bg-brass-300 transition-all shadow-lg shadow-brass-400/15">
+                    Order Custom Blade
+                </a>
+                <a href="#knives" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-charcoal-800/80 text-ivory border border-brass-400/40 font-medium text-base tracking-wide hover:border-brass-400 hover:text-brass-300 transition-all">
+                    Explore Collection
+                </a>
+            </div>
+            <!-- Trust Indicators -->
+            <div class="mt-16 pt-8 border-t border-charcoal-700/80 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto text-sm text-ivory/70">
+                <div class="flex items-center justify-center gap-2.5">
+                    <svg class="w-5 h-5 text-brass-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M5 13l4 4L19 7"/></svg>
+                    <span>Hand-Stitched Leather Sheaths</span>
+                </div>
+                <div class="flex items-center justify-center gap-2.5">
+                    <svg class="w-5 h-5 text-brass-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                    <span>Free Custom Engraving</span>
+                </div>
+                <div class="flex items-center justify-center gap-2.5">
+                    <svg class="w-5 h-5 text-brass-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+                    <span>Heirloom Gift Ready</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Featured Products Catalog -->
+    <section id="knives" class="py-20 sm:py-24 bg-charcoal-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brass-400 text-xs font-semibold tracking-[0.25em] uppercase">Signature Collection</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2">Featured Handcrafted Blades</h2>
+                <p class="mt-4 text-ivory/70 text-sm sm:text-base">Each knife is individually finished, inspected, and paired with a fitted leather sheath.</p>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <article class="bg-charcoal-800 rounded-2xl border border-charcoal-700 overflow-hidden flex flex-col hover:border-brass-400/50 transition-all duration-300 group">
+                    <div class="relative aspect-[4/3] bg-charcoal-950 overflow-hidden">
+                        <img src="https://placehold.co/800x600/1a1a1a/C5A059?text=Damascus+Antler+Knife" alt="Handmade Damascus Knife with Antler Handle" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal-900/90 border border-brass-400/40 text-brass-400 text-xs font-medium">Bestseller</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-serif text-xl font-semibold text-ivory leading-snug">Handmade Damascus Knife with Antler Handle</h3>
+                            <span class="text-brass-400 font-semibold text-xl shrink-0">$125</span>
+                        </div>
+                        <p class="mt-3 text-sm text-ivory/70 leading-relaxed flex-grow">
+                            Layered hand-forged Damascus steel, genuine antler handle, brass bolster, and a custom hand-stitched leather sheath with belt loop.
+                        </p>
+                        <div class="mt-6 pt-5 border-t border-charcoal-700 flex items-center gap-3">
+                            <button type="button" onclick="openQuickView(0)" class="flex-1 py-2.5 px-3 rounded-xl bg-charcoal-700 text-ivory text-sm font-medium hover:bg-charcoal-600 transition-colors">
+                                Quick View
+                            </button>
+                            <button type="button" onclick="selectProductForOrder('Handmade Damascus Knife with Antler Handle ($125)')" class="flex-1 py-2.5 px-3 rounded-xl bg-brass-400 text-charcoal-950 text-sm font-semibold hover:bg-brass-300 transition-colors">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 2 -->
+                <article class="bg-charcoal-800 rounded-2xl border border-charcoal-700 overflow-hidden flex flex-col hover:border-brass-400/50 transition-all duration-300 group">
+                    <div class="relative aspect-[4/3] bg-charcoal-950 overflow-hidden">
+                        <img src="https://placehold.co/800x600/141414/C5A059?text=Black+Curved+Tactical+Knife" alt="Black Curved Fantasy Tactical Knife" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-charcoal-900/90 border border-brass-400/40 text-brass-400 text-xs font-medium">Collector's Choice</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-serif text-xl font-semibold text-ivory leading-snug">Black Curved Fantasy / Tactical Knife</h3>
+                            <span class="text-brass-400 font-semibold text-xl shrink-0">$110</span>
+                        </div>
+                        <p class="mt-3 text-sm text-ivory/70 leading-relaxed flex-grow">
+                            Glossy black coated steel with triangular skeletonized cutouts, ribbed black bolted handle, pointed pommel, and brown leather sheath with brass snap.
+                        </p>
+                        <div class="mt-6 pt-5 border-t border-charcoal-700 flex items-center gap-3">
+                            <button type="button" onclick="openQuickView(1)" class="flex-1 py-2.5 px-3 rounded-xl bg-charcoal-700 text-ivory text-sm font-medium hover:bg-charcoal-600 transition-colors">
+                                Quick View
+                            </button>
+                            <button type="button" onclick="selectProductForOrder('Black Curved Fantasy / Tactical Knife ($110)')" class="flex-1 py-2.5 px-3 rounded-xl bg-brass-400 text-charcoal-950 text-sm font-semibold hover:bg-brass-300 transition-colors">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Product 3 -->
+                <article class="bg-charcoal-800 rounded-2xl border border-charcoal-700 overflow-hidden flex flex-col hover:border-brass-400/50 transition-all duration-300 group">
+                    <div class="relative aspect-[4/3] bg-charcoal-950 overflow-hidden">
+                        <img src="https://placehold.co/800x600/1c1a17/C5A059?text=Groomsmen+Gift+Set+(3x)" alt="Personalized Groomsmen Gift Set" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brass-400 text-charcoal-950 text-xs font-semibold">Value Bundle</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="font-serif text-xl font-semibold text-ivory leading-snug">Personalized Groomsmen Gift Set</h3>
+                            <span class="text-brass-400 font-semibold text-xl shrink-0">$350</span>
+                        </div>
+                        <p class="mt-3 text-sm text-ivory/70 leading-relaxed flex-grow">
+                            Set of 3 custom-engraved antler Damascus knives with fitted leather sheaths. Ideal for wedding parties, best men, and unforgettable celebrations.
+                        </p>
+                        <div class="mt-6 pt-5 border-t border-charcoal-700 flex items-center gap-3">
+                            <button type="button" onclick="openQuickView(2)" class="flex-1 py-2.5 px-3 rounded-xl bg-charcoal-700 text-ivory text-sm font-medium hover:bg-charcoal-600 transition-colors">
+                                Quick View
+                            </button>
+                            <button type="button" onclick="selectProductForOrder('Personalized Groomsmen Gift Set - 3 Knives ($350)')" class="flex-1 py-2.5 px-3 rounded-xl bg-brass-400 text-charcoal-950 text-sm font-semibold hover:bg-brass-300 transition-colors">
+                                Order Now
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Custom Engraving Section -->
+    <section id="engraving" class="py-20 sm:py-24 bg-charcoal-800 border-y border-charcoal-700 damascus-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-brass-400 text-xs font-semibold tracking-[0.25em] uppercase">Complimentary Personalization</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2">Make It Truly One of a Kind</h2>
+                    <p class="mt-4 text-ivory/75 leading-relaxed">
+                        Every blade from Damascus Hearth includes free custom engraving. Whether you're marking a milestone wedding, celebrating Father's Day, or gifting a cherished keepsake for Christmas, a personal inscription transforms a fine blade into a lasting heirloom.
+                    </p>
+
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-charcoal-900 border border-charcoal-700">
+                            <h3 class="font-serif text-base font-semibold text-brass-400">Names &amp; Initials</h3>
+                            <p class="mt-1 text-sm text-ivory/65">Monograms or full names etched cleanly onto the blade or sheath.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-charcoal-900 border border-charcoal-700">
+                            <h3 class="font-serif text-base font-semibold text-brass-400">Meaningful Dates</h3>
+                            <p class="mt-1 text-sm text-ivory/65">Wedding dates, anniversaries, or birth years commemorated in steel.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-charcoal-900 border border-charcoal-700">
+                            <h3 class="font-serif text-base font-semibold text-brass-400">Short Quotes</h3>
+                            <p class="mt-1 text-sm text-ivory/65">Up to 40 characters for a personal message or motto.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-charcoal-900 border border-charcoal-700">
+                            <h3 class="font-serif text-base font-semibold text-brass-400">Gift Occasions</h3>
+                            <p class="mt-1 text-sm text-ivory/65">Tailored for Christmas, Father's Day, Groomsmen, &amp; Birthdays.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Engraving Preview Card -->
+                <div class="bg-charcoal-900 rounded-2xl border border-brass-400/30 p-8 text-center relative overflow-hidden">
+                    <div class="text-xs uppercase tracking-[0.3em] text-ivory/50 mb-4">Sample Blade Inscription</div>
+                    <div class="py-10 px-6 rounded-xl bg-charcoal-950 border border-charcoal-700 shadow-inner">
+                        <p class="font-serif text-2xl sm:text-3xl tracking-widest text-brass-300 italic">"Best Man • 10.14.2026"</p>
+                        <p class="mt-3 text-xs text-ivory/40 uppercase tracking-widest">Precision Etched on Forged Steel</p>
+                    </div>
+                    <p class="mt-6 text-sm text-ivory/70">Simply enter your desired text in the Order Inquiry Form below — no extra fee required.</p>
+                    <a href="#order" class="inline-block mt-6 px-6 py-3 rounded-xl border border-brass-400 text-brass-400 font-medium text-sm hover:bg-brass-400 hover:text-charcoal-950 transition-colors">
+                        Add Engraving to Your Order
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. About & Care Instructions Section -->
+    <section id="about" class="py-20 sm:py-24 bg-charcoal-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Story -->
+                <div class="lg:col-span-6">
+                    <span class="text-brass-400 text-xs font-semibold tracking-[0.25em] uppercase">Our Craft</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2">The Damascus Hearth Story</h2>
+                    <p class="mt-5 text-ivory/75 leading-relaxed">
+                        At <strong class="text-ivory font-medium">Damascus Hearth</strong>, we believe a knife is more than a tool—it is a reflection of patience, fire, and traditional craftsmanship. Every blade we offer showcases unique wave patterns, balanced handles, and hand-stitched leather sheaths designed to stand the test of time.
+                    </p>
+                    <p class="mt-4 text-ivory/75 leading-relaxed">
+                        Because we work with natural antler, rich leathers, and hand-finished steels, minor variations in pattern and grain are the unmistakable signature of authentic handmade work. No two pieces are ever quite the same.
+                    </p>
+                </div>
+
+                <!-- Care Guide -->
+                <div class="lg:col-span-6 bg-charcoal-800 rounded-2xl border border-charcoal-700 p-6 sm:p-8">
+                    <h3 class="font-serif text-2xl font-semibold text-ivory mb-6">Blade Care &amp; Maintenance</h3>
+                    <div class="space-y-5">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-charcoal-900 border border-brass-400/30 flex items-center justify-center shrink-0 text-brass-400 font-serif font-bold">1</div>
+                            <div>
+                                <h4 class="font-medium text-ivory">Wipe Clean &amp; Dry</h4>
+                                <p class="text-sm text-ivory/65 mt-1">Always wipe your blade clean and dry immediately after use, especially after outdoor tasks or food prep.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-charcoal-900 border border-brass-400/30 flex items-center justify-center shrink-0 text-brass-400 font-serif font-bold">2</div>
+                            <div>
+                                <h4 class="font-medium text-ivory">Apply Light Mineral Oil</h4>
+                                <p class="text-sm text-ivory/65 mt-1">Coat the steel lightly with food-safe mineral oil, knife oil, or wax periodically to preserve its luster and prevent rust.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-charcoal-900 border border-brass-400/30 flex items-center justify-center shrink-0 text-brass-400 font-serif font-bold">3</div>
+                            <div>
+                                <h4 class="font-medium text-ivory">Proper Dry Storage</h4>
+                                <p class="text-sm text-ivory/65 mt-1">Store your knife in a dry place. Avoid long-term storage inside the leather sheath in humid environments, as leather retains moisture.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Order Form Section -->
+    <section id="order" class="py-20 sm:py-24 bg-charcoal-800 border-t border-charcoal-700">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-brass-400 text-xs font-semibold tracking-[0.25em] uppercase">Start Your Commission</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-2">Order Inquiry Form</h2>
+                <p class="mt-3 text-ivory/70 text-sm sm:text-base">Reserve your handcrafted blade or request custom engraving. No payment is taken until we confirm your order details via email.</p>
+            </div>
+
+            <!-- Form Container -->
+            <div id="order-form-card" class="bg-charcoal-900 rounded-2xl border border-brass-400/25 p-6 sm:p-10 shadow-2xl">
+                <form id="orderForm" class="space-y-6" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-ivory/90 mb-2">Full Name <span class="text-brass-400">*</span></label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-ivory placeholder-ivory/35 focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-colors">
+                        </div>
+                        <!-- Email Address -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-ivory/90 mb-2">Email Address <span class="text-brass-400">*</span></label>
+                            <input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-ivory placeholder-ivory/35 focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Shipping Address / Country -->
+                    <div>
+                        <label for="shippingAddress" class="block text-sm font-medium text-ivory/90 mb-2">Shipping Address &amp; Country <span class="text-brass-400">*</span></label>
+                        <input type="text" id="shippingAddress" name="shippingAddress" required placeholder="123 Main St, City, State/ZIP, Country" class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-ivory placeholder-ivory/35 focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-colors">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <!-- Product Selection -->
+                        <div class="sm:col-span-2">
+                            <label for="product" class="block text-sm font-medium text-ivory/90 mb-2">Select Product <span class="text-brass-400">*</span></label>
+                            <select id="product" name="product" required class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-ivory focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-colors">
+                                <option value="Handmade Damascus Knife with Antler Handle ($125)">Handmade Damascus Knife with Antler Handle ($125)</option>
+                                <option value="Black Curved Fantasy / Tactical Knife ($110)">Black Curved Fantasy / Tactical Knife ($110)</option>
+                                <option value="Personalized Groomsmen Gift Set - 3 Knives ($350)">Personalized Groomsmen Gift Set - 3 Knives ($350)</option>
+                            </select>
+                        </div>
+                        <!-- Quantity -->
+                        <div>
+                            <label for="quantity" class="block text-sm font-medium text-ivory/90 mb-2">Quantity <span class="text-brass-400">*</span></label>
+                            <input type="number" id="quantity" name="quantity" min="1" max="50" value="1" required class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-ivory focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Custom Engraving Input with Counter -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="engravingText" class="block text-sm font-medium text-ivory/90">Custom Engraving Text <span class="text-ivory/45 text-xs font-normal">(Optional - Free)</span></label>
+                            <span id="charCount" class="text-xs text-brass-400">0 / 40</span>
+                        </div>
+                        <input type="text" id="engravingText" name="engravingText" maxlength="40" placeholder="e.g., J.D. — 2026 or Dad" class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-ivory placeholder-ivory/35 focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-colors">
+                    </div>
+
+                    <!-- Gift Occasion / Notes -->
+                    <div>
+                        <label for="notes" class="block text-sm font-medium text-ivory/90 mb-2">Gift Occasion / Notes <span class="text-ivory/45 text-xs font-normal">(Optional)</span></label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Christmas gift, groomsmen wedding date, or special requests..." class="w-full px-4 py-3 rounded-xl bg-charcoal-800 border border-charcoal-700 text-ivory placeholder-ivory/35 focus:outline-none focus:border-brass-400 focus:ring-1 focus:ring-brass-400 transition-colors resize-none"></textarea>
+                    </div>
+
+                    <!-- Inline Validation Error Message Box -->
+                    <div id="formError" class="hidden p-4 rounded-xl bg-red-950/60 border border-red-500/40 text-red-200 text-sm"></div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 rounded-xl bg-brass-400 text-charcoal-950 font-semibold text-base tracking-wide hover:bg-brass-300 transition-all shadow-lg shadow-brass-400/15">
+                        Submit Order Inquiry
+                    </button>
+                    <p class="text-center text-xs text-ivory/50">By submitting this inquiry, you confirm that you are 18 years of age or older.</p>
+                </form>
+
+                <!-- Instant Confirmation Summary Card (Hidden by default) -->
+                <div id="confirmationCard" class="hidden text-center py-6 space-y-6">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-brass-400/15 border border-brass-400 flex items-center justify-center text-brass-400">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory">Order Inquiry Received</h3>
+                        <p class="mt-2 text-ivory/70 text-sm">Thank you! Your reference number is <span id="orderRef" class="text-brass-400 font-semibold tracking-wider">DH-2026-0000</span>.</p>
+                    </div>
+                    <div id="confirmationDetails" class="text-left bg-charcoal-800 rounded-xl border border-charcoal-700 p-5 text-sm space-y-2.5 text-ivory/85 max-w-lg mx-auto"></div>
+                    <p class="text-xs text-ivory/55 max-w-md mx-auto">We will review your request and send payment &amp; shipping details to your email within 24 hours.</p>
+                    <button type="button" onclick="resetOrderForm()" class="px-6 py-2.5 rounded-xl border border-brass-400/50 text-brass-400 text-sm font-medium hover:bg-brass-400 hover:text-charcoal-950 transition-colors">
+                        Place Another Inquiry
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer -->
+    <footer class="bg-charcoal-950 border-t border-charcoal-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left">
+                    <p class="font-serif text-lg font-bold tracking-wider text-ivory">Damascus Hearth</p>
+                    <p class="text-sm text-ivory/60 mt-1">Handcrafted Blades &amp; Heirloom Gifts</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-ivory/65">
+                    <a href="#home" class="hover:text-brass-400 transition-colors">Home</a>
+                    <a href="#knives" class="hover:text-brass-400 transition-colors">Knives</a>
+                    <a href="#engraving" class="hover:text-brass-400 transition-colors">Engraving</a>
+                    <a href="#about" class="hover:text-brass-400 transition-colors">Care Guide</a>
+                    <a href="#order" class="hover:text-brass-400 transition-colors">Order Inquiry</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-charcoal-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/45">
+                <p>Age Disclaimer: Buyers must be 18+ years old to purchase any blades from Damascus Hearth.</p>
+                <p>&copy; 2026 Damascus Hearth. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-charcoal-800 border border-brass-400/30 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+            <button type="button" onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-charcoal-900/90 text-ivory hover:text-brass-400 flex items-center justify-center transition-colors" aria-label="Close Modal">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2">
+                <div class="bg-charcoal-950 aspect-square sm:aspect-auto">
+                    <img id="modalImage" src="" alt="Product Preview" class="w-full h-full object-cover">
+                </div>
+                <div class="p-6 flex flex-col justify-between">
+                    <div>
+                        <span id="modalBadge" class="inline-block text-xs font-semibold tracking-wider uppercase text-brass-400 mb-2"></span>
+                        <h3 id="modalTitle" class="font-serif text-xl font-bold text-ivory leading-snug"></h3>
+                        <p id="modalPrice" class="text-2xl font-semibold text-brass-400 mt-2"></p>
+                        <p id="modalDesc" class="text-sm text-ivory/75 mt-4 leading-relaxed"></p>
+                        <ul id="modalSpecs" class="mt-4 space-y-1.5 text-xs text-ivory/65 border-t border-charcoal-700 pt-4"></ul>
+                    </div>
+                    <button id="modalOrderBtn" type="button" class="mt-6 w-full py-3 rounded-xl bg-brass-400 text-charcoal-950 font-semibold text-sm hover:bg-brass-300 transition-colors">
+                        Select &amp; Order Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Product catalog data for Quick View Modal
+        const products = [
+            {
+                badge: "Bestseller",
+                title: "Handmade Damascus Knife with Antler Handle",
+                price: "$125",
+                optionValue: "Handmade Damascus Knife with Antler Handle ($125)",
+                image: "https://placehold.co/800x600/1a1a1a/C5A059?text=Damascus+Antler+Knife",
+                desc: "Bring timeless craftsmanship and everyday reliability together with our hand-forged Damascus steel knife featuring a genuine antler handle and brass bolster.",
+                specs: [
+                    "• Blade: Hand-forged layered Damascus steel",
+                    "• Handle: Genuine antler with brass guard",
+                    "• Sheath: Custom stitched leather belt sheath",
+                    "• Free custom engraving included"
+                ]
+            },
+            {
+                badge: "Collector's Choice",
+                title: "Black Curved Fantasy / Tactical Knife",
+                price: "$110",
+                optionValue: "Black Curved Fantasy / Tactical Knife ($110)",
+                image: "https://placehold.co/800x600/141414/C5A059?text=Black+Curved+Tactical+Knife",
+                desc: "An aggressive crescent claw blade with a glossy black finish, triangular skeletonized cutouts, ribbed bolted grip, and pointed pommel.",
+                specs: [
+                    "• Blade: Curved hawkbill glossy black steel",
+                    "• Handle: Ribbed black grip with bolt fasteners",
+                    "• Sheath: Dark brown leather with brass snap",
+                    "• Ideal for collectors & display"
+                ]
+            },
+            {
+                badge: "Value Bundle",
+                title: "Personalized Groomsmen Gift Set",
+                price: "$350",
+                optionValue: "Personalized Groomsmen Gift Set - 3 Knives ($350)",
+                image: "https://placehold.co/800x600/1c1a17/C5A059?text=Groomsmen+Gift+Set+(3x)",
+                desc: "A curated set of 3 custom-engraved antler Damascus knives complete with fitted leather sheaths. Built for unforgettable wedding parties and milestone gifts.",
+                specs: [
+                    "• Includes: 3 Antler Damascus knives + sheaths",
+                    "• Custom engraving on each blade included",
+                    "• Ideal for Groomsmen, Best Man & Dads",
+                    "• Gift-ready packaging"
+                ]
+            }
+        ];
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Quick View Modal Functions
+        const quickViewModal = document.getElementById('quickViewModal');
+        function openQuickView(index) {
+            const p = products[index];
+            document.getElementById('modalBadge').textContent = p.badge;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalPrice').textContent = p.price;
+            document.getElementById('modalImage').src = p.image;
+            document.getElementById('modalDesc').textContent = p.desc;
+            const specsList = document.getElementById('modalSpecs');
+            specsList.innerHTML = p.specs.map(s => `<li>${s}</li>`).join('');
+
+            const orderBtn = document.getElementById('modalOrderBtn');
+            orderBtn.onclick = () => {
+                closeQuickView();
+                selectProductForOrder(p.optionValue);
+            };
+            quickViewModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQuickView() {
+            quickViewModal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click
+        quickViewModal.addEventListener('click', (e) => {
+            if (e.target === quickViewModal) closeQuickView();
+        });
+
+        // Pre-fill product dropdown and scroll to order form
+        function selectProductForOrder(productValue) {
+            const productSelect = document.getElementById('product');
+            productSelect.value = productValue;
+            const orderSection = document.getElementById('order');
+            // Ensure form is visible if confirmation card was shown
+            document.getElementById('orderForm').classList.remove('hidden');
+            document.getElementById('confirmationCard').classList.add('hidden');
+            orderSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Live character counter for custom engraving
+        const engravingInput = document.getElementById('engravingText');
+        const charCount = document.getElementById('charCount');
+        engravingInput.addEventListener('input', () => {
+            charCount.textContent = `${engravingInput.value.length} / 40`;
+        });
+
+        // Handle Order Inquiry Form Submission
+        const orderForm = document.getElementById('orderForm');
+        const formError = document.getElementById('formError');
+        const confirmationCard = document.getElementById('confirmationCard');
+
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formError.classList.add('hidden');
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const shippingAddress = document.getElementById('shippingAddress').value.trim();
+            const product = document.getElementById('product').value;
+            const quantity = parseInt(document.getElementById('quantity').value, 10);
+            const engravingText = document.getElementById('engravingText').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+
+            // Basic validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!fullName || !email || !shippingAddress) {
+                showError('Please fill out your full name, email address, and shipping address.');
+                return;
+            }
+            if (!emailRegex.test(email)) {
+                showError('Please enter a valid email address.');
+                return;
+            }
+            if (isNaN(quantity) || quantity < 1) {
+                showError('Please enter a valid quantity of at least 1.');
+                return;
+            }
+
+            // Generate Order Reference Number (DH-2026-XXXX)
+            const randomNum = Math.floor(1000 + Math.random() * 9000);
+            const refNumber = `DH-2026-${randomNum}`;
+            document.getElementById('orderRef').textContent = refNumber;
+
+            // Populate Summary Card
+            const detailsEl = document.getElementById('confirmationDetails');
+            detailsEl.innerHTML = `
+                <div class="flex justify-between gap-2"><span class="text-ivory/50">Customer:</span><span class="text-right font-medium">${escapeHtml(fullName)}</span></div>
+                <div class="flex justify-between gap-2"><span class="text-ivory/50">Email:</span><span class="text-right">${escapeHtml(email)}</span></div>
+                <div class="flex justify-between gap-2"><span class="text-ivory/50">Product:</span><span class="text-right font-medium text-brass-300">${escapeHtml(product)}</span></div>
+                <div class="flex justify-between gap-2"><span class="text-ivory/50">Quantity:</span><span class="text-right">${quantity}</span></div>
+                <div class="flex justify-between gap-2"><span class="text-ivory/50">Engraving:</span><span class="text-right italic">${engravingText ? escapeHtml(engravingText) : 'None requested'}</span></div>
+                ${notes ? `<div class="pt-2 border-t border-charcoal-700"><span class="text-ivory/50 block text-xs mb-1">Notes:</span><p class="text-xs">${escapeHtml(notes)}</p></div>` : ''}
+            `;
+
+            // Switch view to confirmation card
+            orderForm.classList.add('hidden');
+            confirmationCard.classList.remove('hidden');
+            confirmationCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        function showError(msg) {
+            formError.textContent = msg;
+            formError.classList.remove('hidden');
+        }
+
+        function resetOrderForm() {
+            orderForm.reset();
+            charCount.textContent = '0 / 40';
+            formError.classList.add('hidden');
+            confirmationCard.classList.add('hidden');
+            orderForm.classList.remove('hidden');
+        }
+
+        // Helper to safely escape user text
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
